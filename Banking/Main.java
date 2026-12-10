@@ -1,12 +1,16 @@
 package Banking;
 
 public class Main {
+    /**
+     * @param args
+     */
     public static void main(String[] args) {
         // Creating objects using both constructors
         BankAccount acc1 = new BankAccount("ACC001", "Alice Wanjiru", "Savings", 5000);
         BankAccount acc2 = new BankAccount();
 
         // Modifying attributes using setters (acc2 started with default values)
+        acc2.setAccountNumber("ACC002");
         acc2.setAccountHolder("Brian Otieno");
         acc2.setAccountType("Current");
 
@@ -34,9 +38,13 @@ public class Main {
         acc2.setAccountType("Fixed"); // invalid type
 
         // Invalid object creation, handled with try/catch
-   try {
+    try {
     BankAccount bad = new BankAccount("ACC003", "Carol", "Savings", -500);
     bad.displayAccountDetails();   // only runs if creation succeeded
 } catch (IllegalArgumentException e) {
     System.out.println("Could not create account: " + e.getMessage());
+} 
+
+
+    }
 }
